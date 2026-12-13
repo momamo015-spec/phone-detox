@@ -1,5 +1,5 @@
 # phone-detox
-Make an old Android phone fast again with Claude Code or Codex or antegravety: a tiny ad-free home screen plus the prompt to clean it up
+Make an old Android phone fast again with Claude Code or Codex or antegravety: a tiny ad-free home screen plus the prompt and skills to clean it up
 
 Get started
 1. Turn on developer mode on the phone. Settings → Device Preferences → About → press Build 7 times. Then turn on USB debugging in Developer options. Stuck? Read the notes and warnings first.
