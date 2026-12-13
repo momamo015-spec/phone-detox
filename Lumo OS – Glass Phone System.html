@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumo OS – Glass Phone System</title>
+<meta name="claude:search" content="A glassmorphism mobile operating system in the browser, styled like iOS. Lock screen, home screen with widgets, dock and app icons, Control Center, Spotlight search, and working apps: Calculator, Clock and stopwatch, Calendar, Notes, Phone dialer, Messages, Music, Photos, Weather and Settings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--soft:rgba(255,255,255,.78);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#060818;font-family:'Inter',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.phone{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow:hidden;background:#0b0f2e}
+.isl,.frm{display:none}
+@media(min-width:600px){body{display:flex;align-items:center;justify-content:center}.phone{width:414px;height:min(868px,calc(100% - 24px));border-radius:58px;border:12px solid #0b0b10;box-shadow:0 0 0 2px #3a3a44,0 0 0 4px #15151b,0 30px 80px rgba(0,0,0,.6)}
+.isl{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:17px;background:#000;z-index:60;pointer-events:none}}
+.g{background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.38)}
+.b{display:flex;align-items:center;justify-content:center;transition:transform .12s,background .15s}.b:active{transform:scale(.96)}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;padding:18px 30px 0 36px;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;font-weight:600;z-index:55;pointer-events:none}
+.sb button{pointer-events:auto;display:flex;gap:6px;align-items:center;height:20px;padding:0 4px;margin-right:-4px}
+.hi{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:200px;height:26px;z-index:56;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.hi::after{content:"";width:134px;height:5px;border-radius:3px;background:#fff}
+#home{position:absolute;inset:0;padding:62px 20px 0;display:flex;flex-direction:column;gap:22px;transition:transform .3s,filter .3s}
+#home.bk{transform:scale(.92);filter:blur(6px)}
+.wg{display:flex;gap:14px}.w{flex:1;aspect-ratio:1;border-radius:26px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 0;justify-items:center}
+.ap{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;font-size:11px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ico{width:62px;height:62px;border-radius:22.5%;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s}.ap:active .ico{transform:scale(.92)}
+.dock{position:absolute;left:14px;right:14px;bottom:34px;height:92px;border-radius:34px;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.srch{position:absolute;left:50%;transform:translateX(-50%);bottom:138px;height:34px;padding:0 18px;border-radius:17px;font-size:13px;gap:6px;z-index:5}
+#appv{position:absolute;inset:0;z-index:20;background:#0d1024;transform:scale(.1);opacity:0;border-radius:44px;visibility:hidden;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,border-radius .35s,visibility 0s .35s}
+#appv.on{transform:none;opacity:1;visibility:visible;border-radius:0;transition-delay:0s}
+.ap2{position:absolute;inset:0;padding:62px 20px 44px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:none}.ap2::-webkit-scrollbar{display:none}
+h1{margin:0;font-size:30px;font-weight:700}h2{margin:0;font-size:16px;font-weight:600}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pan{border-radius:24px;padding:16px 18px}
+.sm{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:15px}
+.tabs2{display:flex;gap:8px;margin-top:auto}.tabs2 .b{flex:1;height:48px;border-radius:24px;font-size:14px;font-weight:500}.tabs2 .b[aria-pressed=true]{background:rgba(255,255,255,.3)}
+.ib{width:40px;height:40px;border-radius:20px;flex:none}
+.in{width:100%;height:46px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:0 14px;font-size:16px;outline:0}.in::placeholder{color:rgba(255,255,255,.6)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:15px}.cal span{font-size:12px;color:var(--soft)}.cal b{font-weight:500;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}.cal b.td{background:#ef4444;font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:auto}.kp button{aspect-ratio:1;border-radius:50%;font-size:28px;background:#333;transition:filter .1s}.kp button:active{filter:brightness(1.5)}.kp .o{background:#ff9f0a}.kp .f{background:#a5a5a5;color:#000}.kp .z{grid-column:span 2;aspect-ratio:auto;border-radius:40px;text-align:left;padding-left:30px}
+.pd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 20px}.pd .b{aspect-ratio:1;border-radius:50%;font-size:30px;font-weight:500}
+.msg{max-width:78%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.35}.me{align-self:flex-end;background:#0a84ff}.th{align-self:flex-start;background:rgba(255,255,255,.18)}
+.sw{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex:none;border:1px solid rgba(255,255,255,.3)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:#30d158}.sw[aria-checked=true]::after{transform:translateX(22px)}
+input[type=range]{width:100%;accent-color:#fff}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.ph button{aspect-ratio:1;border-radius:4px}
+#lock{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;padding-top:96px;transition:transform .45s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+#lock.off{transform:translateY(-102%)}
+.lt{font-size:92px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.ln{margin-top:auto;margin-bottom:84px;width:calc(100% - 40px);border-radius:22px;padding:14px 16px;text-align:left;display:block}
+#cc,#spot{position:absolute;inset:0;z-index:42;background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .2s;padding:70px 20px 0}
+#cc.on,#spot.on{opacity:1;pointer-events:auto}
+.cct{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cct .b{aspect-ratio:1;border-radius:50%;flex-direction:column;font-size:11px;gap:4px}.cct .b[aria-pressed=true]{background:#fff;color:#111}
+#dim{position:absolute;inset:0;background:#000;opacity:0;z-index:50;pointer-events:none}
+#tt{position:absolute;left:50%;top:60px;transform:translate(-50%,-120px);z-index:58;padding:10px 18px;border-radius:22px;font-size:14px;font-weight:500;transition:transform .3s;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}#tt.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="phone" id="ph">
+<section id="home" aria-label="Home screen"></section>
+<button class="g b srch" data-act="spot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+<nav class="g dock" aria-label="Dock"></nav>
+<div id="appv" role="dialog" aria-modal="true" aria-label="App"></div>
+<div id="spot"><input class="in" id="sq" placeholder="Search apps" aria-label="Search apps" autocomplete="off"><div id="sr" style="margin-top:14px;display:flex;flex-direction:column;gap:10px"></div></div>
+<div id="cc"></div>
+<section id="lock" data-act="unlock" aria-label="Lock screen"><div class="sm" id="ld" style="font-size:20px;font-weight:600;color:#fff"></div><div class="lt" id="lt"></div>
+<button class="g ln" data-act="lockn"><div class="sm" style="color:#fff;font-weight:600">Messages</div><div style="font-size:14px;margin-top:2px">Layla: Did you see the new Lumo OS?</div></button>
+<div class="sm" style="position:absolute;bottom:40px;color:#fff">Swipe up or click to unlock</div></section>
+<div id="dim"></div>
+<div class="isl" aria-hidden="true"></div>
+<div class="sb"><span id="clk" aria-hidden="true">9:41</span><button data-act="cc" id="sbr" aria-label="Control Center"></button></div>
+<button class="hi" data-act="home" aria-label="Home"></button>
+<div id="tt" class="g" role="status" aria-live="polite"></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WP=['radial-gradient(circle at 12% 8%,#7c3aed 0,transparent 46%),radial-gradient(circle at 95% 32%,#0891b2 0,transparent 42%),radial-gradient(circle at 25% 96%,#db2777 0,transparent 46%),#0b0f2e','radial-gradient(circle at 70% 15%,#fb923c 0,transparent 45%),radial-gradient(circle at 10% 70%,#e11d48 0,transparent 50%),#1e1b4b','radial-gradient(circle at 80% 20%,#22d3ee 0,transparent 45%),radial-gradient(circle at 15% 85%,#2563eb 0,transparent 55%),#06142e'];
+const seed=()=>({wp:0,wifi:true,bt:true,air:false,bright:100,vol:60,notes:[{id:1,t:'Welcome to Lumo OS\nTap + to write a note.'}],msgs:[{me:0,m:'Hey! Did you see the new Lumo OS?'}]});
+const load=()=>{try{const j=localStorage.getItem('lumo-os');if(j)return Object.assign(seed(),JSON.parse(j))}catch(e){}return seed()};
+const save=()=>{try{localStorage.setItem('lumo-os',JSON.stringify(S))}catch(e){}};
+let S=load(),cur=null,tt,lastEl=null;
+const g=(d,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${d}</svg>`;
+const A={
+calendar:['Calendar','#fff',''],
+clock:['Clock','#111',g('<circle cx="12" cy="12" r="9.5" fill="#fff"/><path d="M12 6v6l4 2" stroke="#111" stroke-width="2" stroke-linecap="round"/>',38)],
+weather:['Weather','linear-gradient(#38bdf8,#2563eb)',g('<circle cx="9" cy="9" r="4" fill="#fde047"/><path d="M7 19h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8 11.5 3.8 3.8 0 0 0 7 19z" fill="#fff"/>',38)],
+photos:['Photos','#fff',g('<g opacity=".85"><circle cx="12" cy="7.5" r="4" fill="#fb923c"/><circle cx="16.5" cy="12" r="4" fill="#4ade80"/><circle cx="12" cy="16.5" r="4" fill="#60a5fa"/><circle cx="7.5" cy="12" r="4" fill="#f472b6"/></g>',38)],
+notes:['Notes','linear-gradient(#fcd34d 0 26%,#fff 26%)',g('<path d="M6 12h12M6 16h12M6 20h8" stroke="#d1d5db" stroke-width="1.6" stroke-linecap="round"/>',34)],
+calc:['Calculator','#444',g('<path d="M7 9h4M9 7v4M14 9h4M7 16h4M14 15h4M14 18h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',38)],
+phone:['Phone','linear-gradient(#4ade80,#16a34a)',g('<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.55 3.5a1 1 0 0 1-.25 1z" fill="#fff"/>',34)],
+msgs:['Messages','linear-gradient(#4ade80,#16a34a)',g('<path d="M12 3C6.5 3 2.5 6.6 2.5 11c0 2.4 1.2 4.5 3.1 6L5 21l4-2c.9.2 1.9.3 3 .3 5.5 0 9.5-3.6 9.5-8.3S17.5 3 12 3z" fill="#fff"/>',34)],
+music:['Music','linear-gradient(#fb7185,#e11d48)',g('<path d="M9 18V6l10-2v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.5" fill="#fff"/><circle cx="17" cy="16" r="2.5" fill="#fff"/>',34)],
+settings:['Settings','linear-gradient(#9ca3af,#4b5563)',g('<circle cx="12" cy="12" r="3.2" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 2.2"/>',38)]};
+const GRID=['calendar','clock','weather','photos','notes','calc'],DOCK=['phone','msgs','music','settings'];
+function icon(k){const a=A[k];let inner=a[2];if(k=='calendar'){const d=new Date();inner=`<small style="color:#ef4444;font-size:10px;font-weight:700">${d.toLocaleDateString('en',{weekday:'short'}).toUpperCase()}</small><b style="color:#111;font-size:30px;font-weight:500;line-height:1">${d.getDate()}</b>`}
+ return `<button class="ap" data-act="open" data-app="${k}"><span class="ico" style="background:${a[1]}">${inner}</span><span>${a[0]}</span></button>`}
+const tm=(d=new Date(),o={})=>d.toLocaleTimeString('en',Object.assign({hour:'numeric',minute:'2-digit'},o)).replace(/\s?[AP]M/,'');
+function homeHtml(){const d=new Date();return `<div class="wg"><div class="g w" aria-hidden="true"><div class="sm">${d.toLocaleDateString('en',{weekday:'long'})}</div><div><div id="hw" style="font-size:44px;font-weight:600;letter-spacing:-.03em">${tm()}</div><div class="sm">${d.toLocaleDateString('en',{month:'long',day:'numeric'})}</div></div></div>
+<button class="g w" data-act="open" data-app="weather"><div class="sm">My Location</div><div><div style="font-size:44px;font-weight:600">18°</div><div class="sm">Partly cloudy<br>H:21° L:11°</div></div></button></div><div class="grid">${GRID.map(icon).join('')}</div>`}
+function sbIcons(){const sig='<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff" aria-hidden="true"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>',pl='<svg width="16" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>',wf='<svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.4 6.4 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1" fill="#fff" stroke="none"/></svg>',bt='<svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="#fff" opacity=".5"/></svg>';
+ $('#sbr').innerHTML=(S.air?pl:sig)+(S.wifi&&!S.air?wf:'')+bt}
+function render(){$('#ph').style.background=WP[S.wp];$('#home').innerHTML=homeHtml();$('.dock').innerHTML=DOCK.map(icon).join('');sbIcons();$('#dim').style.opacity=(100-S.bright)/100*.7}
+function toast(m){const t=$('#tt');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+const shell=(t,b,x='')=>`<div class="ap2"><div class="hd"><h1>${t}</h1>${x}</div>${b}</div>`;
+/* calculator */
+let C={d:'0',a:null,op:null,f:true};
+const fn=n=>{if(!isFinite(n))return'Error';return String(parseFloat(n.toPrecision(9)))};
+function ck(k){const calc=()=>{const x=parseFloat(C.d),a=C.a;return C.op=='+'?a+x:C.op=='−'?a-x:C.op=='×'?a*x:x==0?NaN:a/x};
+ if(/\d/.test(k)){C.d=C.f||C.d=='0'?k:(C.d.length<9?C.d+k:C.d);C.f=false}
+ else if(k=='.'){if(C.f){C.d='0.';C.f=false}else if(!C.d.includes('.'))C.d+='.'}
+ else if(k=='AC'){C={d:'0',a:null,op:null,f:true}}
+ else if(k=='±'){if(C.d!='Error')C.d=fn(-parseFloat(C.d))}
+ else if(k=='%'){if(C.d!='Error')C.d=fn(parseFloat(C.d)/100)}
+ else if(k=='='){if(C.op&&C.d!='Error'){C.d=fn(calc());C.op=null;C.f=true}}
+ else{if(C.d=='Error')return;if(C.op&&!C.f)C.d=fn(calc());C.a=parseFloat(C.d);C.op=k;C.f=true}
+ const e=$('#cd');e.textContent=C.d;e.style.fontSize=C.d.length>8?'52px':C.d.length>6?'66px':'84px'}
+/* clock */
+let CL={tab:'w'},SW={on:false,t0:0,acc:0,laps:[]};
+const CITIES=[['Cupertino','America/Los_Angeles'],['New York','America/New_York'],['London','Europe/London'],['Tokyo','Asia/Tokyo']];
+const el=()=>SW.acc+(SW.on?Date.now()-SW.t0:0),swf=t=>{const c=Math.floor(t/10)%100,s=Math.floor(t/1000)%60,m=Math.floor(t/60000);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0')};
+/* calendar / notes / phone / music / photos state */
+let CA={y:new Date().getFullYear(),m:new Date().getMonth()},NT=null,PH={n:'',call:false,t0:0},PV=null;
+const TR=[['Neon Drift','Aurora Keys'],['Glass Hours','Lumo Sound'],['Late Signal','Nova']];let MU={i:0,p:false,t:0};
+const REP=['Haha, love it!','The glass effect looks so good.','Can you show me the dock?','Nice. Send me a screenshot!','Same here. Talk later?'];let ri=0;
+const R={
+calc(){const k=(l,c='')=>`<button class="${c}" data-act="k" data-k="${l}" aria-label="${l}">${l}</button>`;return `<div class="ap2" style="background:#000;padding-bottom:50px"><div id="cd" style="margin-top:auto;text-align:right;font-size:84px;font-weight:300;line-height:1.1;overflow:hidden">${C.d}</div><div class="kp" style="margin-top:12px">${['AC','±','%'].map(l=>k(l,'f')).join('')}${k('÷','o')}${'789'.split('').map(l=>k(l)).join('')}${k('×','o')}${'456'.split('').map(l=>k(l)).join('')}${k('−','o')}${'123'.split('').map(l=>k(l)).join('')}${k('+','o')}${k('0','z')}${k('.')}${k('=','o')}</div></div>`},
+clock(){const b=CL.tab=='w'?CITIES.map(([n,z])=>`<div class="row g pan" style="min-height:64px"><div><div class="sm">${n}</div><div style="font-size:30px;font-weight:300" data-tz="${z}">${tm(new Date(),{timeZone:z})}</div></div></div>`).join(''):`<div id="swd" style="font-size:68px;font-weight:200;text-align:center;margin:18px 0">${swf(el())}</div><div style="display:flex;gap:12px"><button class="g b" data-act="sw" data-k="lap" style="flex:1;height:56px;border-radius:28px">${SW.on?'Lap':'Reset'}</button><button class="g b" data-act="sw" data-k="go" style="flex:1;height:56px;border-radius:28px;background:${SW.on?'rgba(255,69,58,.5)':'rgba(48,209,88,.5)'}">${SW.on?'Stop':'Start'}</button></div><div>${SW.laps.map((l,i)=>`<div class="row" style="border-bottom:1px solid rgba(255,255,255,.15)"><span class="sm">Lap ${SW.laps.length-i}</span><span>${swf(l)}</span></div>`).join('')}</div>`;
+ return shell('Clock',b+`<div class="tabs2"><button class="g b" data-act="ctab" data-k="w" aria-pressed="${CL.tab=='w'}">World Clock</button><button class="g b" data-act="ctab" data-k="s" aria-pressed="${CL.tab=='s'}">Stopwatch</button></div>`)},
+calendar(){const{y,m}=CA,f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=new Date();let c=['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(f);for(let i=1;i<=n;i++)c+=`<b class="${t.getFullYear()==y&&t.getMonth()==m&&t.getDate()==i?'td':''}">${i}</b>`;
+ const ar=d=>`<button class="g b ib" data-act="cal" data-d="${d}" aria-label="${d<0?'Previous':'Next'} month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`;
+ return shell(new Date(y,m,1).toLocaleDateString('en',{month:'long'}),`<div class="sm" style="margin-top:-10px">${y}</div><div class="g pan"><div class="cal">${c}</div></div>`,`<div style="display:flex;gap:10px">${ar(-1)}${ar(1)}</div>`)},
+weather(){const H=[['Now','☀','18°'],['1PM','☀','20°'],['2PM','⛅','21°'],['3PM','⛅','21°'],['4PM','☁','19°'],['5PM','☁','17°']],D=[['Mon','⛅','21°','11°'],['Tue','☀','23°','12°'],['Wed','☁','19°','10°'],['Thu','🌧','16°','9°'],['Fri','⛅','20°','10°']];
+ return `<div class="ap2" style="background:linear-gradient(#1d4ed8,#0ea5e9 60%,#7dd3fc)"><div style="text-align:center;margin-top:8px"><div style="font-size:22px">My Location</div><div style="font-size:92px;font-weight:200;line-height:1.05">18°</div><div style="font-size:18px">Partly Cloudy</div><div style="font-size:16px">H:21° L:11°</div></div><div class="g pan"><div class="sm" style="margin-bottom:10px">HOURLY FORECAST</div><div style="display:flex;justify-content:space-between;text-align:center;font-size:14px">${H.map(h=>`<div><div class="sm">${h[0]}</div><div style="font-size:22px;margin:6px 0">${h[1]}</div>${h[2]}</div>`).join('')}</div></div><div class="g pan"><div class="sm">5-DAY FORECAST</div>${D.map(d=>`<div class="row"><span style="width:50px">${d[0]}</span><span style="font-size:20px">${d[1]}</span><span class="sm">${d[3]}</span><span>${d[2]}</span></div>`).join('')}</div><div class="sm" style="text-align:center">Demo data</div></div>`},
+notes(){if(NT!=null){const n=S.notes.find(x=>x.id==NT);return shell('Note',`<textarea id="ne" class="in" style="flex:1;height:auto;padding:14px;resize:none;line-height:1.5" aria-label="Note text">${esc(n.t)}</textarea>`,`<div style="display:flex;gap:10px"><button class="g b ib" data-act="ndel" aria-label="Delete note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><button class="g b" data-act="nback" style="height:40px;padding:0 16px;border-radius:20px;font-weight:600">Done</button></div>`)}
+ return shell('Notes',(S.notes.map(n=>{const l=n.t.split('\n');return `<button class="g pan" data-act="nedit" data-id="${n.id}" style="text-align:left"><div style="font-weight:600">${esc(l[0]||'New note')}</div><div class="sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.slice(1).join(' ')||'No additional text')}</div></button>`}).join('')||'<p class="sm">No notes.</p>'),`<button class="g b ib" data-act="nnew" aria-label="New note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`)},
+phone(){if(PH.call)return `<div class="ap2" style="align-items:center;text-align:center;background:linear-gradient(#1f2937,#111827)"><div style="margin-top:50px;font-size:34px">${esc(PH.n)}</div><div class="sm" id="ct" style="font-size:18px">calling…</div><button class="b" data-act="pend" aria-label="End call" style="margin-top:auto;width:72px;height:72px;border-radius:50%;background:#ff453a">${g('<path d="M4 15c5-4 11-4 16 0l-2 3-3-1.500v-2.500c-2-.7-4-.7-6 0v2.500L6 18z" fill="#fff"/>',32)}</button></div>`;
+ const K=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
+ return shell('Keypad',`<div style="text-align:center;font-size:36px;min-height:48px;margin-top:10px" id="pn">${esc(PH.n)}</div><div class="pd">${K.map(k=>`<button class="g b" data-act="pk" data-k="${k[0]}" style="flex-direction:column;line-height:1.1">${k[0]}<small style="font-size:9px;letter-spacing:.1em;color:var(--soft)">${k[1]}</small></button>`).join('')}</div><div style="display:flex;justify-content:center;gap:40px;align-items:center;margin-top:10px"><span style="width:60px"></span><button class="b" data-act="pcall" aria-label="Call" style="width:72px;height:72px;border-radius:50%;background:#30d158">${g('<path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.500.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.200.2 2.400.55 3.500a1 1 0 0 1-.25 1z" fill="#fff"/>',32)}</button><button class="b" data-act="pdel" aria-label="Delete digit" style="width:60px;height:60px;font-size:24px">⌫</button></div>`)},
+msgs(){return `<div class="ap2" style="padding-bottom:50px"><div class="hd" style="justify-content:center;flex-direction:column;gap:4px"><div class="g b" style="width:48px;height:48px;border-radius:24px;font-weight:600">L</div><div class="sm" style="color:#fff">Layla</div></div><div id="ml" style="flex:1;display:flex;flex-direction:column;gap:8px;overflow-y:auto">${S.msgs.map(m=>`<div class="msg ${m.me?'me':'th'}">${esc(m.m)}</div>`).join('')}</div><div style="display:flex;gap:10px"><input class="in" id="mi" placeholder="iMessage" aria-label="Message" autocomplete="off"><button class="b" data-act="msend" aria-label="Send" style="width:46px;height:46px;border-radius:23px;background:#0a84ff;flex:none">${g('<path d="M12 19V5M6 11l6-6 6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',22)}</button></div></div>`},
+music(){const t=TR[MU.i];return shell('Music',`<div class="g" style="aspect-ratio:1;border-radius:28px;background:linear-gradient(135deg,rgba(251,113,133,.7),rgba(124,58,237,.6))"></div><div><div class="t" style="font-size:22px;font-weight:600">${t[0]}</div><div class="sm">${t[1]}</div></div><div><input type="range" id="mp" min="0" max="180" step="1" value="${Math.floor(MU.t)}" aria-label="Seek"><div class="hd sm"><span id="mt">${mmss(MU.t)}</span><span>3:00</span></div></div><div style="display:flex;justify-content:center;align-items:center;gap:28px"><button class="b" data-act="mn" data-d="-1" aria-label="Previous" style="width:56px;height:56px">${g('<path d="M19 5v14L8 12zM6 5v14" fill="#fff" stroke="#fff" stroke-width="2"/>',30)}</button><button class="g b" data-act="mplay" aria-label="${MU.p?'Pause':'Play'}" style="width:76px;height:76px;border-radius:38px">${MU.p?g('<path d="M8 5v14M16 5v14" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>',34):g('<path d="M8 5v14l11-7z" fill="#fff"/>',34)}</button><button class="b" data-act="mn" data-d="1" aria-label="Next" style="width:56px;height:56px">${g('<path d="M5 5v14l11-7zM18 5v14" fill="#fff" stroke="#fff" stroke-width="2"/>',30)}</button></div>`)},
+photos(){const T=Array.from({length:15},(_,i)=>`linear-gradient(${i*47}deg,hsl(${(i*53)%360} 70% 55%),hsl(${(i*53+60)%360} 70% 35%))`);
+ return shell('Photos',`<div class="ph">${T.map((b,i)=>`<button data-act="pv" data-i="${i}" style="background:${b}" aria-label="Photo ${i+1}"></button>`).join('')}</div>`)+(PV!=null?`<button data-act="pvx" aria-label="Close photo" style="position:absolute;inset:0;z-index:3;background:${T[PV]}"></button>`:'')},
+settings(){const sw=(k,l)=>`<div class="row"><span>${l}</span><button class="sw" role="switch" aria-checked="${S[k]}" aria-label="${l}" data-act="tog" data-k="${k}"></button></div>`;
+ return shell('Settings',`<div class="g pan">${sw('air','Airplane Mode')}${sw('wifi','Wi‑Fi')}${sw('bt','Bluetooth')}</div><div class="g pan"><h2>Brightness</h2><input type="range" min="20" max="100" value="${S.bright}" data-r="bright" aria-label="Brightness"></div><div class="g pan"><h2 style="margin-bottom:12px">Wallpaper</h2><div style="display:flex;gap:12px">${WP.map((w,i)=>`<button data-act="wp" data-i="${i}" aria-label="Wallpaper ${i+1}" aria-pressed="${S.wp==i}" style="flex:1;height:96px;border-radius:16px;background:${w};border:${S.wp==i?'3px solid #fff':'1px solid rgba(255,255,255,.3)'}"></button>`).join('')}</div></div><div class="g pan"><div class="row"><span>Version</span><span class="sm">Lumo OS 1.0</span></div></div><button class="g b" data-act="reset" style="height:52px;border-radius:26px;font-weight:500">${RS?'Tap again to erase all data':'Erase all data'}</button>`)}};
+let RS=false;const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function paint(){$('#appv').innerHTML=R[cur]()}
+function openApp(k,src){cur=k;if(k=='notes')NT=null;PV=null;paint();const p=$('#ph').getBoundingClientRect(),r=src?src.getBoundingClientRect():null;$('#appv').style.transformOrigin=r?`${r.left+r.width/2-p.left}px ${r.top+r.height/2-p.top}px`:'50% 50%';$('#appv').getBoundingClientRect();$('#appv').classList.add('on');$('#home').classList.add('bk')}
+function goHome(){if(cur=='notes')cleanNotes();$('#appv').classList.remove('on');$('#home').classList.remove('bk');cur=null;setTimeout(()=>{if(!cur)$('#appv').innerHTML=''},400)}
+function cleanNotes(){S.notes=S.notes.filter(n=>n.t.trim());save()}
+function setCC(on){const c=$('#cc');if(on)c.innerHTML=`<div class="cct">${[['air','Airplane'],['wifi','Wi‑Fi'],['bt','Bluetooth']].map(([k,l])=>`<button class="g b" data-act="tog" data-k="${k}" aria-pressed="${S[k]}">${l}</button>`).join('')}<button class="g b" data-act="lock">Lock</button></div><div class="g pan" style="margin-top:14px"><h2>Brightness</h2><input type="range" min="20" max="100" value="${S.bright}" data-r="bright" aria-label="Brightness"></div><div class="g pan" style="margin-top:14px"><h2>Volume</h2><input type="range" min="0" max="100" value="${S.vol}" data-r="vol" aria-label="Volume"></div>`;c.classList.toggle('on',on)}
+function setSpot(on){const s=$('#spot');s.classList.toggle('on',on);if(on){$('#sq').value='';srch('');setTimeout(()=>$('#sq').focus(),60)}}
+function srch(q){q=q.trim().toLowerCase();const L=Object.keys(A).filter(k=>A[k][0].toLowerCase().includes(q));$('#sr').innerHTML=L.map(k=>`<button class="g b" data-act="open" data-app="${k}" style="height:52px;border-radius:16px;justify-content:flex-start;padding:0 16px;font-size:15px">${A[k][0]}</button>`).join('')||'<p class="sm">No results.</p>'}
+function unlock(){$('#lock').classList.add('off')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,k=b.dataset.k;
+ if(a=='open'){setCC(false);setSpot(false);openApp(b.dataset.app,b)}
+ else if(a=='home'){setCC(false);setSpot(false);if(cur)goHome();else if($('#lock').classList.contains('off')==false)0}
+ else if(a=='unlock')unlock();
+ else if(a=='lockn'){unlock();openApp('msgs')}
+ else if(a=='lock'){setCC(false);if(cur)goHome();$('#lock').classList.remove('off')}
+ else if(a=='cc')setCC(!$('#cc').classList.contains('on'));
+ else if(a=='spot')setSpot(true);
+ else if(a=='k')ck(k);
+ else if(a=='ctab'){CL.tab=k;paint()}
+ else if(a=='sw'){if(k=='go'){if(SW.on){SW.acc=el();SW.on=false}else{SW.t0=Date.now();SW.on=true}}else if(SW.on)SW.laps.unshift(el());else SW={on:false,t0:0,acc:0,laps:[]};paint()}
+ else if(a=='cal'){CA.m+=+b.dataset.d;if(CA.m<0){CA.m=11;CA.y--}if(CA.m>11){CA.m=0;CA.y++}paint()}
+ else if(a=='nnew'){const id=Date.now();S.notes.unshift({id,t:''});NT=id;paint();setTimeout(()=>$('#ne').focus(),50)}
+ else if(a=='nedit'){NT=+b.dataset.id;paint()}
+ else if(a=='nback'){NT=null;cleanNotes();paint()}
+ else if(a=='ndel'){S.notes=S.notes.filter(n=>n.id!=NT);NT=null;save();paint()}
+ else if(a=='pk'){if(PH.n.length<15)PH.n+=k;$('#pn').textContent=PH.n}
+ else if(a=='pdel'){PH.n=PH.n.slice(0,-1);$('#pn').textContent=PH.n}
+ else if(a=='pcall'){if(!PH.n)return toast('Enter a number first');PH.call=true;PH.t0=0;paint();setTimeout(()=>{if(PH.call&&cur=='phone'){PH.t0=Date.now()}},1500)}
+ else if(a=='pend'){PH.call=false;paint()}
+ else if(a=='msend')sendMsg();
+ else if(a=='mplay'){MU.p=!MU.p;paint()}
+ else if(a=='mn'){MU.i=(MU.i+ +b.dataset.d+3)%3;MU.t=0;paint()}
+ else if(a=='pv'){PV=+b.dataset.i;paint()}else if(a=='pvx'){PV=null;paint()}
+ else if(a=='tog'){if(k=='air'){S.air=!S.air;S.wifi=!S.air;S.bt=!S.air}else{if(S.air)S.air=false;S[k]=!S[k]}save();sbIcons();if(cur=='settings')paint();if($('#cc').classList.contains('on'))setCC(true)}
+ else if(a=='wp'){S.wp=+b.dataset.i;save();$('#ph').style.background=WP[S.wp];paint()}
+ else if(a=='reset'){if(!RS){RS=true;paint();setTimeout(()=>{RS=false;if(cur=='settings')paint()},3000)}else{RS=false;S=seed();save();render();paint();toast('Data erased')}}
+ else if(a=='torch')toast('Flashlight is not available in this demo')});
+document.addEventListener('click',e=>{if(e.target.id=='cc')setCC(false);if(e.target.id=='spot')setSpot(false)});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id=='ne'){const n=S.notes.find(x=>x.id==NT);if(n){n.t=t.value;save()}}
+ else if(t.id=='sq')srch(t.value);
+ else if(t.id=='mp'){MU.t=+t.value;$('#mt').textContent=mmss(MU.t)}
+ else if(t.dataset.r=='bright'){S.bright=+t.value;$('#dim').style.opacity=(100-S.bright)/100*.7;save()}
+ else if(t.dataset.r=='vol'){S.vol=+t.value;save()}});
+document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'){if($('#cc').classList.contains('on'))setCC(false);else if($('#spot').classList.contains('on'))setSpot(false);else if(cur)goHome()}
+ else if(e.key=='Enter'){if(e.target.id=='mi')sendMsg();else if(e.target.id=='sq'){const f=$('#sr [data-app]');if(f){setSpot(false);openApp(f.dataset.app)}}else if(!$('#lock').classList.contains('off')&&e.target.tagName!='BUTTON')unlock()}});
+let dy=null;const lk=$('#lock');lk.addEventListener('pointerdown',e=>dy=e.clientY);lk.addEventListener('pointerup',e=>{if(dy!=null&&dy-e.clientY>60)unlock();dy=null});
+function sendMsg(){const i=$('#mi'),v=i.value.trim();if(!v)return;S.msgs.push({me:1,m:v});save();paint();$('#mi').focus();const l=$('#ml');l.scrollTop=l.scrollHeight;
+ setTimeout(()=>{S.msgs.push({me:0,m:REP[ri++%REP.length]});save();if(cur=='msgs'){const keep=$('#mi').value;paint();$('#mi').value=keep;const l=$('#ml');l.scrollTop=l.scrollHeight}else toast('Layla: '+S.msgs[S.msgs.length-1].m)},1400)}
+function tick(){const n=new Date(),t=tm(n);$('#clk').textContent=t;$('#lt').textContent=t;$('#ld').textContent=n.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});const h=$('#hw');if(h)h.textContent=t;
+ if(cur=='clock'){document.querySelectorAll('[data-tz]').forEach(x=>x.textContent=tm(n,{timeZone:x.dataset.tz}));const s=$('#swd');if(s)s.textContent=swf(el())}
+ if(cur=='phone'&&PH.call){const c=$('#ct');if(c)c.textContent=PH.t0?mmss((Date.now()-PH.t0)/1000):'calling…'}
+ if(MU.p){MU.t+=.1;if(MU.t>=180){MU.i=(MU.i+1)%3;MU.t=0;if(cur=='music')paint()}if(cur=='music'){const p=$('#mp');if(p&&document.activeElement!==p){p.value=Math.floor(MU.t);$('#mt').textContent=mmss(MU.t)}}}}
+render();tick();setInterval(tick,100);
+</script>
+</body>
+</html>
