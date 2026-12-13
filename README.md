@@ -4,7 +4,7 @@ Make an old Android phone fast again with Claude Code or Codex or antegravety: a
 Get started
 1. Turn on developer mode on the phone. Settings → Device Preferences → About → press Build 7 times. Then turn on USB debugging in Developer options. Stuck? Read the notes and warnings first.
 
-2. Open Claude Code or Codex on your laptop. The laptop and TV must be on the same Wi-Fi.
+2. Open Claude Code or Codex or antegravety on your laptop. The laptop and TV must be on the same Wi-Fi.
 
 3. Paste this in.
 
